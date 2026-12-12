@@ -4,7 +4,7 @@ description: Generates AGENTS.md files for repository folders — coding agent c
 license: MIT
 metadata:
   author: Microsoft
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # AGENTS.md Generator
@@ -65,7 +65,7 @@ Identify which folders should have an `AGENTS.md`:
 - `vendor/`, `.venv/`, `venv/`, `__pycache__/`
 - Any directory that is generated output or third-party dependencies
 
-## The Six Core Areas
+## The Seven Core Areas
 
 Every good AGENTS.md covers these areas, tailored to what actually exists in the folder. Do not invent sections for things the project doesn't have.
 
@@ -181,6 +181,12 @@ Tailor boundaries to the project:
 - Frontend projects: breaking component APIs, design system changes
 - Infrastructure: production configs, IAM permissions
 
+### g) Related Resources
+
+End every new `AGENTS.md` with `## Related Resources` and the English HTML comment shown in the template. Keep the comment even when no resources are known. It prompts maintainers to fill in missing details.
+
+Below the comment, list only verified resources relevant to this folder. Pair each dependency's source path with its Git repository URL when both are known. Prefer portable paths and omit private machine paths, credentials, and unverified details. In nested files, list only resources specific to that folder.
+
 ## Generation Process
 
 When generating an AGENTS.md for a specific folder:
@@ -223,7 +229,7 @@ Read 3-5 source files to identify:
 
 ### Step 5: Compose the AGENTS.md
 
-Use only the sections that apply. If the folder has no tests, omit the testing section. If there's no CI config, omit git workflow.
+Always include Related Resources. Include other sections only when they apply. If the folder has no tests, omit the testing section. If there's no CI config, omit git workflow.
 
 ### Step 6: Validate
 
@@ -232,6 +238,7 @@ Before writing the file:
 - Every file path references an actual file or directory
 - No placeholder text like `<your-project>` or `TODO`
 - No invented sections for things that don't exist
+- Related Resources appears once with its reminder intact, even if there are no entries
 
 ## Template Structure
 
@@ -263,9 +270,17 @@ Before writing the file:
 - Wiki: `wiki/` — architecture, API, onboarding guides
 - LLM Context: `llms.txt` — project summary for coding agents (full version: `wiki/llms-full.txt`)
 - Onboarding: `wiki/onboarding/` — guides for contributors, staff engineers, executives, PMs
+
+## Related Resources
+<!--
+Please add any missing resources needed for development.
+- List each project dependency by name, with its local source path and Git repository URL.
+- Link to the required documentation, such as API references or setup guides.
+- Name or link to the relevant skills and briefly explain when to use each one.
+-->
 ```
 
-Omit any section that doesn't apply. A 20-line AGENTS.md with real commands beats a 200-line one with generic filler.
+Keep Related Resources even if Documentation is omitted. A 20-line AGENTS.md with real commands beats a 200-line one with generic filler.
 
 ## Root vs Nested AGENTS.md
 
@@ -329,6 +344,14 @@ Generated VitePress documentation site. Contains architecture docs, onboarding g
 - Wiki: `./` — This folder is the wiki
 - LLM Context: `llms.txt` — Quick summary; `llms-full.txt` — Full content
 - Onboarding: `onboarding/` — Four audience-tailored guides
+
+## Related Resources
+<!--
+Please add any missing resources needed for development.
+- List each project dependency by name, with its local source path and Git repository URL.
+- Link to the required documentation, such as API references or setup guides.
+- Name or link to the relevant skills and briefly explain when to use each one.
+-->
 ```
 
 Fill in the real section names, technologies, and project-specific conventions.
